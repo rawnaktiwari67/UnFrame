@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>UNFRAME — export any Framer site (legally)</title>
+<title>UNFRAME — export your Framer site to static HTML</title>
 <!-- Leave empty for same-origin (local / single host). When hosting this page
      statically (e.g. Vercel) with the exporter backend elsewhere (Render/Railway/Fly),
      set content to that backend's URL, e.g. "https://unframe.onrender.com". -->
@@ -269,7 +269,7 @@
         <span class="l1">UNFRAME</span>
         <span class="l2"><span class="glitch" data-t="ANY SITE.">ANY SITE.</span></span>
       </h1>
-      <p class="lead">Paste any published <b>Framer URL</b> and we’ll take care of the rest. A real headless browser opens the page, waits for it to fully load, tidies up the <b>Made in Framer</b> badge, and packages every font, image, and asset into a clean <b>.zip</b> you can host anywhere — animations included.</p>
+      <p class="lead">Paste any published <b>Framer URL</b> and we’ll take care of the rest. A real headless browser opens the page, waits for it to fully load, optionally removes the <b>Made in Framer</b> badge, and packages every font, image, and asset into a clean <b>.zip</b> you can host anywhere — animations included.</p>
     </div>
 
     <!-- exporter -->
@@ -292,7 +292,7 @@
             <span class="mini">Max pages <input id="maxPages" type="number" min="1" max="500" value="300" /></span>
             <label class="mini toggle"><input class="chk" id="keepBadge" type="checkbox" /><span class="sw"></span> Keep Framer badge</label>
           </div>
-          <button class="go" id="go" type="submit">Rip it<span class="z">⚡</span></button>
+          <button class="go" id="go" type="submit">Export it<span class="z">⚡</span></button>
           <div class="err-msg" id="errMsg"></div>
         </form>
       </div>
@@ -304,7 +304,7 @@
         </div>
         <div class="bar"><i id="barFill"></i></div>
         <div class="stat"><span id="statL">awaiting url</span><span id="count"></span></div>
-        <div class="term" id="term"><div class="idle">// waiting for a target… paste a framer link and hit RIP IT <span class="cursor"></span></div></div>
+        <div class="term" id="term"><div class="idle">// ready when you are — paste a Framer link and hit Export <span class="cursor"></span></div></div>
 
         <div class="result" id="result">
           <h3>✦ export complete</h3>
@@ -322,7 +322,7 @@
             </div>
             <div class="snip"><code id="snipCode">npx vercel deploy ./site --prod</code><button type="button" id="copyBtn">copy</button></div>
           </div>
-          <div class="again">or <a href="#" id="again">rip another one →</a></div>
+          <div class="again">or <a href="#" id="again">export another →</a></div>
         </div>
       </div>
     </div>
@@ -331,16 +331,16 @@
     <div class="steps">
       <div class="step"><div class="no">01</div><h4>Discover</h4><p>Reads <code>sitemap.xml</code> then crawls same-site links to find every page.</p></div>
       <div class="step"><div class="no">02</div><h4>Render</h4><p>Headless Chromium loads each page, waits for hydration, auto-scrolls lazy content.</p></div>
-      <div class="step"><div class="no">03</div><h4>Localize</h4><p>Rewrites every CDN URL to a local asset path and strips Framer-only scripts.</p></div>
+      <div class="step"><div class="no">03</div><h4>Localize</h4><p>Rewrites every CDN URL to a local asset path and removes Framer-only runtime scripts.</p></div>
       <div class="step"><div class="no">04</div><h4>Zip it</h4><p>Bundles HTML + assets into a self-hostable <code>.zip</code>. Ship to Vercel, Netlify, anywhere.</p></div>
     </div>
 
     <div class="fine">
-      <h4>the fine print (read it)</h4>
-      <p>Snapshot export has limits: <b style="color:#f4f1e9">forms</b> and <b style="color:#f4f1e9">CMS collections</b> post to Framer’s backend, so they freeze at export time — reconnect them to Formspree / your own API. Framer’s built-in search won’t work either. And obviously: only export sites you <b style="color:#f4f1e9">own or have permission to export</b>. Respect copyright and the target’s ToS.</p>
+      <h4>the honest fine print</h4>
+      <p>Snapshot export has limits: <b style="color:#f4f1e9">forms</b> and <b style="color:#f4f1e9">CMS collections</b> post to Framer’s backend, so they freeze at export time — reconnect them to Formspree / your own API. Framer’s built-in search won’t work either. Please only export sites you <b style="color:#f4f1e9">own or have permission to export</b>, and respect copyright and the site’s terms of service.</p>
     </div>
 
-    <footer>built with a real browser, not vibes · <b>unframe</b> v0.1 · everything runs on your machine</footer>
+    <footer>built with a real headless browser · <b>unframe</b> v0.1 · everything runs on your machine</footer>
   </div>
 
   <!-- bottom marquee -->
@@ -356,7 +356,7 @@ const API = (document.querySelector('meta[name="api-base"]')?.content || "").rep
 
 // build marquees
 (function(){
-  const words = ["EXPORT ANYTHING","OWN YOUR CODE","NO LOCK-IN","SELF HOST IT","PIXEL PERFECT","STRIP THE BADGE","REAL BROWSER RENDER","LOCALIZE ALL ASSETS","SHIP TO VERCEL","FRAMER WHO?"];
+  const words = ["EXPORT ANY FRAMER SITE","OWN YOUR CODE","SELF-HOST ANYWHERE","PIXEL-PERFECT SNAPSHOT","REAL BROWSER RENDER","LOCALIZE EVERY ASSET","SHIP TO VERCEL","ANIMATIONS INCLUDED","STATIC & PORTABLE","NO SERVER NEEDED"];
   const make = (arr) => arr.map(w => `<span>${w}</span><span class="star">✦</span>`).join("");
   const html = make(words) + make(words);
   $("#m1").innerHTML = html;
@@ -438,7 +438,7 @@ function handle(e, jobId, es){
   }
 }
 
-function resetBtn(){ go.disabled=false; go.querySelector(".z").textContent="⚡"; go.childNodes[0].nodeValue="Rip it"; }
+function resetBtn(){ go.disabled=false; go.querySelector(".z").textContent="⚡"; go.childNodes[0].nodeValue="Export it"; }
 function fail(msg){
   line("✗ error: "+msg, "err");
   errMsg.textContent="⚠ "+msg; errMsg.style.display="block";
@@ -448,7 +448,7 @@ function fail(msg){
 $("#again").addEventListener("click",(e)=>{
   e.preventDefault();
   result.classList.remove("show");
-  firstLine=true; term.innerHTML='<div class="idle">// ready for the next target <span class="cursor"></span></div>';
+  firstLine=true; term.innerHTML='<div class="idle">// ready for the next one <span class="cursor"></span></div>';
   barFill.style.width="0%"; phaseEl.textContent="idle"; statL.textContent="awaiting url"; countEl.textContent="";
   $("#url").value=""; $("#url").focus();
 });
@@ -509,7 +509,7 @@ function kaching(){
   }catch{}
 }
 
-// ── magnetic RIP IT button ─────────────────────────────────
+// ── magnetic export button ─────────────────────────────────
 (function(){
   const b=$("#go");
   b.addEventListener("mousemove",(e)=>{ const r=b.getBoundingClientRect();

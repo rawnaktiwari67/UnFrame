@@ -135,5 +135,7 @@ Leave `api-base` empty to serve everything from the single container (the defaul
 
 ## Legal / ethical note
 
-Only export sites you own or have permission to export. Respect the target
-site's terms of service and copyright.
+Only export sites you own or have permission to export. Please respect the
+site's terms of service and copyright. Framer is a great product — this tool is
+for owners who want a portable static copy of their own work, not for copying
+others'.
