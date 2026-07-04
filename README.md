@@ -105,8 +105,8 @@ blueprint are included.
 ```bash
 # push to GitHub, then on render.com: New + → Blueprint → pick this repo
 # or run the container anywhere:
-docker build -t fck-framer .
-docker run -p 4599:4599 fck-framer     # → http://localhost:4599
+docker build -t hck-framer .
+docker run -p 4599:4599 hck-framer     # → http://localhost:4599
 ```
 
 The server binds `0.0.0.0` and reads `PORT` from the environment, so Render /

@@ -4,7 +4,7 @@
 #  server like this is required — Vercel/Netlify serverless can't run it.)
 services:
   - type: web
-    name: fck-framer
+    name: hck-framer
     runtime: docker
     plan: starter            # bump if exports of large sites get OOM-killed
     healthCheckPath: /healthz

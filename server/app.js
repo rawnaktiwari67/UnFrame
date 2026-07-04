@@ -10,7 +10,7 @@ import { exportSite } from "../src/pipeline.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 4599;
-const WORK = path.join(os.tmpdir(), "fckframer-web");
+const WORK = path.join(os.tmpdir(), "hckframer-web");
 await fsp.mkdir(WORK, { recursive: true });
 
 /** In-memory job registry. jobId -> { status, events[], listeners:Set, result, error, dir, slug } */
@@ -124,5 +124,5 @@ app.get("/api/download/:jobId", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`\n  🔥 fck-framer web UI running at  http://localhost:${PORT}\n`);
+  console.log(`\n  🔥 hck-framer web UI running at  http://localhost:${PORT}\n`);
 });
