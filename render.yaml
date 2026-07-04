@@ -1,0 +1,17 @@
+# Render blueprint — one-long-running container for the exporter backend.
+# Deploy: push this repo to GitHub, then "New + → Blueprint" on render.com.
+# (Playwright jobs take minutes and hold state in memory, so a persistent
+#  server like this is required — Vercel/Netlify serverless can't run it.)
+services:
+  - type: web
+    name: fck-framer
+    runtime: docker
+    plan: starter            # bump if exports of large sites get OOM-killed
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Optional: lock CORS to your frontend origin instead of "*"
+      # - key: CORS_ORIGIN
+      #   value: https://your-frontend.vercel.app

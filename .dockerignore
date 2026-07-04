@@ -1,0 +1,13 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.vercel
+.env
+.env.*
+export
+site
+raw-portfolio-export
+raw-portfolio-export.zip
+*.log
+.claude

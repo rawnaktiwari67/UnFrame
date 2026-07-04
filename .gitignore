@@ -1,0 +1,20 @@
+# deps
+node_modules/
+
+# generated exports / sample artifacts (rebuilt by the tool)
+export/
+site/
+raw-portfolio-export/
+raw-portfolio-export.zip
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# platform / editor
+.vercel/
+.claude/
+*.log
+.DS_Store
+Thumbs.db

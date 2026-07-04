@@ -1,0 +1,9 @@
+# Normalize to LF so the repo builds cleanly in Linux containers (Docker/Render).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.zip binary
+*.woff binary
+*.woff2 binary

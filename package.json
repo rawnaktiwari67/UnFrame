@@ -1,0 +1,22 @@
+{
+  "name": "framer-exporter",
+  "version": "0.1.0",
+  "description": "Export a published Framer site to self-contained static HTML by rendering its hydrated React runtime in a headless browser and localizing all assets.",
+  "type": "module",
+  "bin": {
+    "framer-export": "src/export.js"
+  },
+  "scripts": {
+    "export": "node src/export.js",
+    "web": "node server/app.js",
+    "start": "node server/app.js",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "cheerio": "^1.0.0",
+    "express": "^4.22.2",
+    "playwright": "^1.48.0"
+  },
+  "license": "MIT"
+}
