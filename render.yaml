@@ -4,7 +4,7 @@
 #  server like this is required — Vercel/Netlify serverless can't run it.)
 services:
   - type: web
-    name: hck-framer
+    name: unframe
     runtime: docker
     plan: starter            # bump if exports of large sites get OOM-killed
     healthCheckPath: /healthz
